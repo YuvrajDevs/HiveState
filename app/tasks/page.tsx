@@ -34,14 +34,14 @@ export default async function TasksPage() {
 
   return (
     <div className="space-y-8 h-full flex flex-col">
-      <header className="flex items-end justify-between border-b border-white/5 pb-6">
+      <header className="flex items-end justify-between border-b border-foreground/5 pb-6">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight mb-2">Runs</h1>
           <p className="text-muted text-sm max-w-lg italic opacity-70">
             Every run of every workflow. Click a row to see its steps, cost and output.
           </p>
         </div>
-        <div className="hidden md:flex text-xs bg-white/5 border border-white/5 px-3 py-1 items-center gap-2 text-muted/85">
+        <div className="hidden md:flex text-xs bg-foreground/5 border border-foreground/5 px-3 py-1 items-center gap-2 text-muted/85">
           <Activity className="w-3 h-3 text-accent" />
           Running now: {tasks?.filter(t => t.status === 'running').length || 0}
         </div>

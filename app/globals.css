@@ -1,113 +1,175 @@
 @import "tailwindcss";
 
 /*
- * HiveState design tokens. A quiet dark workbench: neutral charcoal layers, soft rounded tiles, one blue
- * accent for action and selection, and state shown as small coloured dots, never as filled panels. Rules: docs/DESIGN_SYSTEM.md.
+ * HiveState design tokens. A monochrome technical workbench: white working surfaces, black for the sidebar
+ * and the canvas, hairline borders, square corners with crosshair marks, Geist Mono for headings, labels and
+ * figures. Colour is spent only on small state dots. Rules: docs/DESIGN_SYSTEM.md.
+ *
+ * Utilities read these tokens through var(), so a region can switch to the black theme by adding .theme-ink:
+ * the same components then render light-on-black with no extra classes.
  */
 @theme {
-  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  /* Surfaces, darkest to lightest */
-  --color-canvas: #151515;        /* workflow canvas and code wells */
-  --color-background: #181818;    /* page */
-  --color-sidebar: #1c1c1c;
-  --color-surface: #212121;       /* panels */
-  --color-surface-2: #2a2a2a;     /* cards on panels, hover, active rows */
-  --color-border: #2c2c2c;
-  --color-border-strong: #3a3a3a;
+  /* Light working surface (default) */
+  --color-background: #ffffff;
+  --color-canvas: #f4f4f4;        /* code wells, inset areas */
+  --color-sidebar: #0a0a0a;
+  --color-surface: #ffffff;       /* panels */
+  --color-surface-2: #f2f2f2;     /* cards inside panels, hover, active rows */
+  --color-border: #e4e4e4;
+  --color-border-strong: #cfcfcf;
 
-  /* Text */
-  --color-foreground: #f0f0f0;    /* 15.6:1 on background */
-  --color-muted: #a3a3a3;         /* 7.0:1, secondary text */
-  --color-subtle: #8a8a8a;        /* 5.1:1, meta and hints */
+  --color-foreground: #0a0a0a;    /* 19.8:1 on white */
+  --color-muted: #5c5c5c;         /* 6.7:1 on white */
+  --color-subtle: #666666;        /* 5.7:1 on white, 5.1:1 on grey cards */
 
-  /* Action and state */
-  --color-accent: #3b7bff;
-  --color-success: #4ade80;
-  --color-warning: #facc15;
-  --color-danger: #f87171;
+  /* Action is black on white (white on black in .theme-ink); state is a small coloured dot */
+  --color-accent: #0a0a0a;
+  --color-on-accent: #ffffff;
+  --color-overlay: #000000;
+  --color-success: #15803d;       /* 5.0:1 */
+  --color-warning: #8a5a00;       /* state text stays AA on white and grey */
+  --color-danger: #b91c1c;        /* 6.5:1 */
 
-  /* Payload inspector: prompt, input and output are told apart at a glance */
-  --color-code-system: #88c0d0;
-  --color-code-input: #ebcb8b;
-  --color-code-output: #a3be8c;
+  /* Payload inspector: prompt, input and output told apart without colour noise */
+  --color-code-system: #3f3f3f;
+  --color-code-input: #0a0a0a;
+  --color-code-output: #0a0a0a;
 
   /* Type scale: Tailwind's steps, with the two smallest raised so dense screens stay readable */
-  --text-micro: 12px; --text-micro--line-height: 16px;
+  --text-micro: 11px; --text-micro--line-height: 14px;
   --text-xs: 12.5px; --text-xs--line-height: 18px;
   --text-body-sm: 13px; --text-body-sm--line-height: 20px;
   --text-sm: 14px; --text-sm--line-height: 21px;
 
-  /* One letter-spacing for uppercase labels */
-  --tracking-label: 0.12em;
+  --tracking-label: 0.08em;
 
-  /* Soft geometry: every rounded-* utility picks these up */
-  --radius-xs: 6px;
-  --radius-sm: 8px;
-  --radius-md: 10px;
-  --radius-lg: 12px;
-  --radius-xl: 14px;
-  --radius-2xl: 18px;
-  --radius-3xl: 22px;
+  /* Square geometry: every rounded-* utility picks these up; pills stay rounded-full */
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+  --radius-3xl: 6px;
+}
+
+/* The black theme, for the sidebar and the workflow canvas */
+.theme-ink {
+  --color-background: #0a0a0a;
+  --color-canvas: #000000;
+  --color-surface: #111111;
+  --color-surface-2: #1a1a1a;
+  --color-border: #262626;
+  --color-border-strong: #3a3a3a;
+  --color-foreground: #f5f5f5;    /* 18.2:1 on black */
+  --color-muted: #a3a3a3;         /* 7.8:1 */
+  --color-subtle: #8a8a8a;        /* 5.7:1 */
+  --color-accent: #f5f5f5;
+  --color-on-accent: #0a0a0a;
+  --color-success: #4ade80;
+  --color-warning: #facc15;
+  --color-danger: #f87171;
+  --color-code-system: #a3a3a3;
+  --color-code-input: #f5f5f5;
+  --color-code-output: #f5f5f5;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
 }
 
 :root {
   --background: var(--color-background);
   --foreground: var(--color-foreground);
   --accent: var(--color-accent);
-  --accent-rgb: 59, 123, 255;
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-outfit), sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
   margin: 0;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Modern SaaS Grid */
-.bg-grid {
-  background-size: 22px 22px;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+/* Headings are set in the mono, as in the product's labels and figures */
+h1, h2, h3 {
+  font-family: var(--font-mono);
+  letter-spacing: -0.02em;
 }
 
-.bg-grid-small {
-  background-size: 10px 10px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+/* Dot-matrix field: only on the black canvas; white working areas stay plain */
+.theme-ink .bg-grid {
+  background-size: 14px 14px;
+  background-image: radial-gradient(color-mix(in oklab, var(--color-foreground) 22%, transparent) 1px, transparent 1.2px);
 }
 
-/* Modern UI Components */
-.modern-border {
-  border: 1px solid var(--color-border);
-}
-
-.modern-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-2xl);
-  transition: all 150ms ease;
-}
-
-.modern-card:hover {
-  border-color: var(--color-border-strong);
-  box-shadow: 0 4px 20px -8px rgba(0, 0, 0, 0.5);
-}
-
-.glass-panel {
-  background: rgba(20, 20, 20, 0.7);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+.theme-ink .bg-grid-small {
+  background-size: 8px 8px;
+  background-image: radial-gradient(color-mix(in oklab, var(--color-foreground) 10%, transparent) 1px, transparent 1px);
 }
 
 .font-mono-data {
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-mono);
 }
 
-/* Scrollbar */
+/*
+ * Panels: hairline border, square corners and a crosshair at each corner, drawn with one background so
+ * any card gets them by using .modern-card.
+ */
+.modern-card,
+.brutalist-card {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color 150ms ease;
+}
+.modern-card::before,
+.brutalist-card::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  --cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 0v11M0 5.5h11' stroke='%23999' stroke-width='1'/%3E%3C/svg%3E");
+  background:
+    var(--cross) top left / 11px 11px no-repeat,
+    var(--cross) top right / 11px 11px no-repeat,
+    var(--cross) bottom left / 11px 11px no-repeat,
+    var(--cross) bottom right / 11px 11px no-repeat;
+}
+.modern-card:hover,
+.brutalist-card:hover {
+  border-color: var(--color-border-strong);
+}
+
+.modern-border,
+.brutalist-border {
+  border: 1px solid var(--color-border);
+}
+
+.glass-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+/* Small uppercase mono tag, as on the reference's location chips */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: var(--radius-xs);
+  background: var(--color-surface-2);
+  padding: 2px 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
 ::-webkit-scrollbar {
   width: 5px;
   height: 5px;
@@ -116,37 +178,29 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-border);
-  border-radius: 10px;
-}
-::-webkit-scrollbar-thumb:hover {
   background: var(--color-border-strong);
+  border-radius: 0;
 }
 
-/* Keep legacy classes for compatibility during transition */
-.brutalist-border, .modern-border {
-  border: 1px solid var(--color-border);
+/* React Flow */
+.react-flow__edge-path {
+  stroke: var(--color-border-strong);
+  stroke-dasharray: 4 4;
 }
-
-.brutalist-card, .modern-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-2xl);
-  transition: all 150ms ease;
-}
-
-.modern-card:hover {
-  border-color: var(--color-border-strong);
-  box-shadow: 0 4px 20px -8px rgba(0, 0, 0, 0.5);
-}
-
-/* React Flow Customizations */
 .react-flow__edge.selected .react-flow__edge-path {
-  stroke: var(--color-accent) !important;
-  stroke-width: 2.5 !important;
+  stroke: var(--color-foreground) !important;
+  stroke-width: 1.5 !important;
+}
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke: var(--color-muted) !important;
+  cursor: pointer;
 }
 
-.react-flow__edge:hover .react-flow__edge-path {
-  stroke: color-mix(in oklab, var(--color-accent) 80%, transparent) !important;
-  cursor: pointer;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

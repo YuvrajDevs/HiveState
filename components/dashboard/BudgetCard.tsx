@@ -33,7 +33,7 @@ export function BudgetCard() {
 
   if (loading) {
     return (
-      <div className="modern-card p-5 border-white/5 bg-white/[0.01] rounded-xl flex items-center justify-center min-h-[140px]">
+      <div className="modern-card p-5 border-foreground/5 bg-foreground/[0.01] rounded-xl flex items-center justify-center min-h-[140px]">
         <Loader2 className="w-4 h-4 animate-spin text-accent/40" />
       </div>
     );
@@ -45,14 +45,14 @@ export function BudgetCard() {
   const isExceeded = limit > 0 && spend >= limit;
 
   return (
-    <div className="modern-card p-5 space-y-4 rounded-xl border-white/5 bg-white/[0.01] relative overflow-hidden group">
-      <div className="flex items-center justify-between border-b border-white/5 pb-2">
+    <div className="modern-card p-5 space-y-4 rounded-xl border-foreground/5 bg-foreground/[0.01] relative overflow-hidden group">
+      <div className="flex items-center justify-between border-b border-foreground/5 pb-2">
         <h3 className="text-micro font-semibold text-muted/80 flex items-center gap-2">
           <Coins className="w-3 h-3 text-accent" />
           Daily budget
         </h3>
         <span className={`text-micro font-semibold px-2 py-0.5 rounded-full ${
-          isExceeded ? 'bg-white/[0.04] text-danger border border-white/10' : 'bg-accent/10 text-accent/60 border border-accent/10'
+          isExceeded ? 'bg-foreground/[0.04] text-danger border border-foreground/10' : 'bg-accent/10 text-accent/60 border border-accent/10'
         }`}>
           {isExceeded ? 'Limit reached' : 'Within budget'}
         </span>
@@ -73,7 +73,7 @@ export function BudgetCard() {
         </div>
 
         <div className="space-y-2">
-          <div className="h-1.5 w-full bg-white/[0.03] rounded-full overflow-hidden border border-white/5">
+          <div className="h-1.5 w-full bg-foreground/[0.03] rounded-full overflow-hidden border border-foreground/5">
             <motion.div 
               className={`h-full ${isExceeded ? 'bg-danger' : 'bg-accent'}`}
               initial={{ width: 0 }}
@@ -88,7 +88,7 @@ export function BudgetCard() {
         </div>
       </div>
 
-      <div className={`absolute bottom-0 left-0 h-0.5 bg-accent/20 transition-all duration-500 ${isExceeded ? 'w-full bg-white/[0.04]' : 'w-0 group-hover:w-full'}`} />
+      <div className={`absolute bottom-0 left-0 h-0.5 bg-accent/20 transition-all duration-500 ${isExceeded ? 'w-full bg-foreground/[0.04]' : 'w-0 group-hover:w-full'}`} />
     </div>
   );
 }

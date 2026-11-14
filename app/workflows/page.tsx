@@ -140,7 +140,7 @@ export default function WorkflowsPage() {
   return (
     <div className="space-y-8 animate-in fade-in duration-700">
       {/* Header Section */}
-      <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/5 pb-8">
+      <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-foreground/5 pb-8">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight text-foreground/90">
             Workflows
@@ -153,7 +153,7 @@ export default function WorkflowsPage() {
         <button 
           onClick={handleCreate}
           disabled={isCreating}
-          className="bg-accent text-white px-6 py-3 text-xs font-semibold rounded-xl hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+          className="bg-accent text-on-accent px-6 py-3 text-xs font-semibold rounded-xl hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-50"
         >
           {isCreating ? (
             <Activity className="w-4 h-4 animate-spin" />
@@ -165,7 +165,7 @@ export default function WorkflowsPage() {
       </header>
 
       {/* Control Bar */}
-      <div className="flex flex-col md:flex-row gap-4 items-center justify-between bg-white/[0.02] border border-white/5 p-4 rounded-2xl shadow-sm">
+      <div className="flex flex-col md:flex-row gap-4 items-center justify-between bg-foreground/[0.02] border border-foreground/5 p-4 rounded-2xl shadow-sm">
         <div className="relative w-full md:max-w-md group">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted/80 group-focus-within:text-accent transition-colors" />
           <input 
@@ -173,12 +173,12 @@ export default function WorkflowsPage() {
             placeholder="Search workflows…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-black/20 border border-white/5 rounded-xl py-2.5 pl-11 pr-4 text-xs focus:ring-1 focus:ring-accent/50 focus:border-accent/50 transition-all outline-none placeholder:text-muted/80 tracking-tight"
+            className="w-full bg-surface-2 border border-foreground/5 rounded-xl py-2.5 pl-11 pr-4 text-xs focus:ring-1 focus:ring-accent/50 focus:border-accent/50 transition-all outline-none placeholder:text-muted/80 tracking-tight"
           />
         </div>
         
         <div className="flex items-center gap-2 w-full md:w-auto">
-          <div className="flex items-center gap-1 bg-black/20 border border-white/5 rounded-xl p-1">
+          <div className="flex items-center gap-1 bg-surface-2 border border-foreground/5 rounded-xl p-1">
             {[
               { id: "recent", label: "Recent", icon: Clock },
               { id: "name", label: "Name", icon: ArrowUpDown },
@@ -188,8 +188,8 @@ export default function WorkflowsPage() {
                 key={option.id}
                 onClick={() => setSortBy(option.id as typeof sortBy)}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-micro font-semibold transition-all ${sortBy === option.id 
-                    ? "bg-accent text-white shadow-sm" 
-                    : "text-muted/80 hover:text-muted hover:bg-white/5"}
+                    ? "bg-accent text-on-accent shadow-sm" 
+                    : "text-muted/80 hover:text-muted hover:bg-foreground/5"}
                 `}
               >
                 <option.icon className="w-3 h-3" />
@@ -204,13 +204,13 @@ export default function WorkflowsPage() {
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 opacity-50">
           {[1,2,3,4,5,6].map(i => (
-            <div key={i} className="h-48 modern-card bg-white/5" />
+            <div key={i} className="h-48 modern-card bg-foreground/5" />
           ))}
         </div>
       ) : loadFailed ? (
         <LoadError what="workflows" retryHref="/workflows" />
       ) : filteredWorkflows.length === 0 ? (
-        <div className="text-center py-20 border border-dashed border-white/10 rounded-2xl bg-white/[0.01]">
+        <div className="text-center py-20 border border-dashed border-foreground/10 rounded-2xl bg-foreground/[0.01]">
           <Terminal className="w-10 h-10 text-muted/85 mx-auto mb-4" />
           <h3 className="text-muted/80 text-xs font-semibold">No workflows yet</h3>
           <p className="text-micro text-muted/80 italic mt-1 font-mono-data">Create one, or start from a template.</p>
@@ -221,10 +221,10 @@ export default function WorkflowsPage() {
             return (
               <div 
                 key={workflow.id} 
-                className="group relative modern-card overflow-hidden rounded-2xl border-white/5 bg-white/[0.01] hover:border-accent/40 hover:bg-white/[0.02] transition-all shadow-sm flex flex-col h-full"
+                className="group relative modern-card overflow-hidden rounded-2xl border-foreground/5 bg-foreground/[0.01] hover:border-accent/40 hover:bg-foreground/[0.02] transition-all shadow-sm flex flex-col h-full"
               >
                 {/* Status Bar */}
-                <div className="px-5 py-4 border-b border-white/5 flex items-center justify-between">
+                <div className="px-5 py-4 border-b border-foreground/5 flex items-center justify-between">
                   <span className="flex items-center gap-2 text-micro font-semibold text-muted/80">
                     {parseCanvas(workflow.canvas_json).nodes?.length ?? 0} agents
                   </span>
@@ -232,7 +232,7 @@ export default function WorkflowsPage() {
                     onClick={() => handleRename(workflow.id, workflow.name)}
                     aria-label={`Rename ${workflow.name}`}
                     title="Rename"
-                    className="p-1 hover:bg-white/5 rounded text-muted/80 hover:text-accent transition-colors"
+                    className="p-1 hover:bg-foreground/5 rounded text-muted/80 hover:text-accent transition-colors"
                   >
                     <Edit3 className="w-3 h-3" />
                   </button>
@@ -270,17 +270,17 @@ export default function WorkflowsPage() {
                 </div>
 
                 {/* Actions */}
-                <div className="p-2 bg-black/40 flex items-center gap-1 border-t border-white/5 opacity-80 group-hover:opacity-100 transition-opacity">
+                <div className="p-2 bg-surface-2 flex items-center gap-1 border-t border-foreground/5 opacity-80 group-hover:opacity-100 transition-opacity">
                   <Link 
                     href={`/workflows/${workflow.id}`}
-                    className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-micro font-semibold transition-all border border-white/5 text-muted hover:text-foreground"
+                    className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg bg-foreground/5 hover:bg-foreground/10 text-micro font-semibold transition-all border border-foreground/5 text-muted hover:text-foreground"
                   >
                     <Edit3 className="w-3 h-3" />
                     Edit
                   </Link>
                   <Link 
                     href={`/run?id=${workflow.id}`}
-                    className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg bg-accent text-white text-micro font-semibold transition-all shadow-md group/run"
+                    className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg bg-accent text-on-accent text-micro font-semibold transition-all shadow-md group/run"
                   >
                     <Play className="w-3 h-3 fill-current group-hover/run:scale-110 transition-transform" />
                     Run
@@ -294,7 +294,7 @@ export default function WorkflowsPage() {
 
       {/* Template Library Section (Moved below) */}
       {!loading && templates.length > 0 && (
-        <section className="space-y-6 pt-12 border-t border-white/5">
+        <section className="space-y-6 pt-12 border-t border-foreground/5">
           <div 
             className="flex items-center justify-between px-1 cursor-pointer group"
             onClick={() => setIsTemplatesCollapsed(!isTemplatesCollapsed)}
@@ -306,7 +306,7 @@ export default function WorkflowsPage() {
                 <p className="text-xs text-muted/80">Start from a ready-made workflow</p>
               </div>
             </div>
-            <button className={`p-2 rounded-full hover:bg-white/5 transition-all ${isTemplatesCollapsed ? "" : "rotate-180"}`}>
+            <button className={`p-2 rounded-full hover:bg-foreground/5 transition-all ${isTemplatesCollapsed ? "" : "rotate-180"}`}>
               <ChevronDown className="w-5 h-5 text-muted/80" />
             </button>
           </div>
@@ -340,7 +340,7 @@ export default function WorkflowsPage() {
                   <div className="p-2 bg-accent/10 border-t border-accent/20 flex items-center justify-center">
                     <button 
                       onClick={() => handleUseTemplate(template.id, template.template_name || template.name)}
-                      className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-accent text-white text-micro font-semibold transition-all shadow-md active:scale-95"
+                      className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-accent text-on-accent text-micro font-semibold transition-all shadow-md active:scale-95"
                     >
                       <Plus className="w-3 h-3" />
                       Use template

@@ -32,7 +32,7 @@ export function StopTaskButton({ runId }: StopTaskButtonProps) {
     <button
       onClick={handleStop}
       disabled={isStopping}
-      className="w-full py-1.5 bg-white/[0.04] hover:bg-white/[0.04] border border-white/10 rounded-lg text-micro font-semibold text-danger transition-all relative z-10 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+      className="w-full py-1.5 bg-foreground/[0.04] hover:bg-foreground/[0.04] border border-foreground/10 rounded-lg text-micro font-semibold text-danger transition-all relative z-10 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
     >
       {isStopping ? (
         <>

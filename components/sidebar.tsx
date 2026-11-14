@@ -58,21 +58,21 @@ export default function Sidebar({ open, onClose }: { open: boolean; onClose: () 
 
   return (
     <>
-      {open && <div className="fixed inset-0 z-40 bg-black/60 md:hidden" onClick={onClose} aria-hidden />}
+      {open && <div className="fixed inset-0 z-40 bg-overlay/60 md:hidden" onClick={onClose} aria-hidden />}
       <aside
         aria-label="Main navigation"
-        className={`fixed inset-y-0 left-0 z-50 flex w-60 shrink-0 flex-col border-r border-white/10 bg-sidebar transition-transform md:static md:z-auto md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-60 shrink-0 flex-col border-r border-foreground/10 bg-sidebar theme-ink transition-transform md:static md:z-auto md:translate-x-0 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex items-center justify-between gap-2.5 border-b border-white/10 p-4">
+        <div className="flex items-center justify-between gap-2.5 border-b border-foreground/10 p-4">
           <Link href="/" className="flex items-center gap-2.5">
             <div className="flex h-8 w-8 items-center justify-center rounded-md border border-accent/30 bg-accent/20">
               <ShieldCheck className="h-4 w-4 text-accent" />
             </div>
             <span className="text-base font-bold tracking-tight">HiveState</span>
           </Link>
-          <button onClick={onClose} className="rounded p-1.5 text-muted hover:bg-white/5 md:hidden" aria-label="Close menu">
+          <button onClick={onClose} className="rounded p-1.5 text-muted hover:bg-foreground/5 md:hidden" aria-label="Close menu">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -91,15 +91,15 @@ export default function Sidebar({ open, onClose }: { open: boolean; onClose: () 
                         href={item.href}
                         aria-current={active ? "page" : undefined}
                         className={`group flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                          active ? "bg-accent/15 text-white ring-1 ring-accent/30" : "text-muted hover:bg-white/5 hover:text-white"
+                          active ? "bg-accent/15 text-foreground ring-1 ring-accent/30" : "text-muted hover:bg-foreground/5 hover:text-foreground"
                         }`}
                       >
-                        <Icon className={`h-4 w-4 ${active ? "text-accent" : "text-subtle group-hover:text-white"}`} />
+                        <Icon className={`h-4 w-4 ${active ? "text-accent" : "text-subtle group-hover:text-foreground"}`} />
                         <span className="flex-1">{item.name}</span>
                         {item.badge && count > 0 && (
                           <span
                             title={`${count} run${count === 1 ? "" : "s"} waiting for you`}
-                            className="min-w-5 rounded-full bg-white/10 px-1.5 py-0.5 text-center text-micro font-bold leading-none text-foreground"
+                            className="min-w-5 rounded-full bg-foreground/10 px-1.5 py-0.5 text-center text-micro font-bold leading-none text-foreground"
                           >
                             {count}
                           </span>
@@ -113,7 +113,7 @@ export default function Sidebar({ open, onClose }: { open: boolean; onClose: () 
           ))}
         </nav>
 
-        <div className="border-t border-white/10 p-4">
+        <div className="border-t border-foreground/10 p-4">
           {health === null ? (
             <p className="text-xs text-muted">Checking setup…</p>
           ) : health.ready ? (
@@ -121,7 +121,7 @@ export default function Sidebar({ open, onClose }: { open: boolean; onClose: () 
               <span className="h-2 w-2 rounded-full bg-success" /> Connected · database &amp; Gemini ready
             </p>
           ) : (
-            <Link href="/settings" className="block rounded-md border border-white/10 bg-white/[0.04] p-2.5 text-xs text-warning hover:bg-white/[0.04]">
+            <Link href="/settings" className="block rounded-md border border-foreground/10 bg-foreground/[0.04] p-2.5 text-xs text-warning hover:bg-foreground/[0.04]">
               <span className="font-semibold">Setup needed</span>
               <span className="mt-0.5 block text-warning/80">
                 {health.database !== "ok" ? "Can't reach the database. Check SUPABASE_URL and the service key." : "GEMINI_API_KEY is missing."}

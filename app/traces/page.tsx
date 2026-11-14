@@ -39,7 +39,7 @@ export default async function TracesPage() {
 
   if (error) {
     return (
-      <div className="p-12 text-center brutalist-border bg-white/[0.04]">
+      <div className="p-12 text-center brutalist-border bg-foreground/[0.04]">
         <AlertTriangle className="w-12 h-12 text-danger mx-auto mb-4" />
         <h2 className="text-xl font-bold text-danger">Could not load trace</h2>
         <p className="text-muted text-sm mt-2 font-mono-data">{error.message}</p>

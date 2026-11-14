@@ -32,7 +32,7 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ tas
 
   if (runError || !run) {
     return (
-      <div className="p-12 text-center brutalist-border bg-white/[0.04]">
+      <div className="p-12 text-center brutalist-border bg-foreground/[0.04]">
         <AlertTriangle className="w-12 h-12 text-danger mx-auto mb-4" />
         <h2 className="text-xl font-bold text-danger">Node Failure: Task Not Found</h2>
         <p className="text-muted text-sm mt-2 font-mono-data">{runError?.message || "Invalid Session ID"}</p>
@@ -68,7 +68,7 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ tas
 
   return (
     <div className="flex flex-col h-[calc(100vh-2rem)] gap-4">
-      <header className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/5 pb-4 gap-4">
+      <header className="flex flex-col md:flex-row md:items-end justify-between border-b border-foreground/5 pb-4 gap-4">
         <div className="space-y-2">
           <Link href="/tasks" className="inline-flex items-center gap-2 text-xs text-muted/80 hover:text-accent font-semibold transition-colors mb-2">
             <ArrowLeft className="w-3 h-3" /> All runs
@@ -98,19 +98,19 @@ export default async function TaskDetailPage({ params }: { params: Promise<{ tas
             }}>
               <button 
                 type="submit"
-                className="px-4 py-2 bg-white/[0.04] hover:bg-white/[0.04] border border-white/10 text-danger text-xs font-semibold rounded-xl transition-all"
+                className="px-4 py-2 bg-foreground/[0.04] hover:bg-foreground/[0.04] border border-foreground/10 text-danger text-xs font-semibold rounded-xl transition-all"
               >
                 Stop run
               </button>
             </form>
           )}
 
-          <div className="flex gap-6 p-4 bg-white/[0.02] border border-white/5 rounded-2xl">
+          <div className="flex gap-6 p-4 bg-foreground/[0.02] border border-foreground/5 rounded-2xl">
             <div className="space-y-1">
               <div className="text-micro text-muted/80 font-semibold">Runtime</div>
               <div className="text-sm font-mono-data font-bold text-foreground/80">{run.total_duration_ms ? `${(run.total_duration_ms / 1000).toFixed(1)}s` : "---"}</div>
             </div>
-            <div className="w-px bg-white/5 mx-1"></div>
+            <div className="w-px bg-foreground/5 mx-1"></div>
             <div className="space-y-1">
               <div className="text-micro text-muted/80 font-semibold">Cost</div>
               <div className="text-sm font-mono-data font-bold text-accent/80">₹{(run.total_cost || 0).toFixed(6)}</div>

@@ -66,7 +66,7 @@ export default function TracesContent({
   return (
     <div className="flex-1 flex flex-col h-full overflow-hidden gap-4">
       {/* Filter & Control Bar */}
-      <div className="flex items-center justify-between bg-white/[0.02] border border-white/5 p-3 rounded-xl">
+      <div className="flex items-center justify-between bg-foreground/[0.02] border border-foreground/5 p-3 rounded-xl">
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2 text-xs font-semibold text-muted/80 px-2">
             <Filter className="w-3.5 h-3.5" />
@@ -75,7 +75,7 @@ export default function TracesContent({
           <select 
             value={filterWorkflowId}
             onChange={(e) => setFilterWorkflowId(e.target.value)}
-            className="bg-black/40 border border-white/10 text-xs px-3 py-1.5 rounded-lg outline-none focus:ring-1 focus:ring-accent/50 transition-all cursor-pointer font-semibold"
+            className="bg-surface-2 border border-foreground/10 text-xs px-3 py-1.5 rounded-lg outline-none focus:ring-1 focus:ring-accent/50 transition-all cursor-pointer font-semibold"
           >
             <option value="all">All workflows</option>
             {workflows.map(w => (
@@ -94,10 +94,10 @@ export default function TracesContent({
               : index === 0; // Default expanded for the latest run only
             
             return (
-              <div key={run.runId} className="bg-surface border border-white/5 rounded-2xl overflow-hidden shadow-sm">
+              <div key={run.runId} className="bg-surface border border-foreground/5 rounded-2xl overflow-hidden shadow-sm">
                 {/* Run Header */}
                 <div 
-                  className="p-4 bg-white/[0.03] flex items-center justify-between cursor-pointer hover:bg-white/[0.05] transition-colors group"
+                  className="p-4 bg-foreground/[0.03] flex items-center justify-between cursor-pointer hover:bg-foreground/[0.05] transition-colors group"
                   onClick={() => toggleWorkflow(run.runId)}
                 >
                   <div className="flex items-center gap-3">
@@ -133,7 +133,7 @@ export default function TracesContent({
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse font-mono-data text-micro table-fixed">
                       <thead>
-                        <tr className="border-t border-b border-white/5 bg-black/20 text-muted/80 h-10">
+                        <tr className="border-t border-b border-foreground/5 bg-surface-2 text-muted/80 h-10">
                           <th className="px-6 w-[80px] font-bold">Status</th>
                           <th className="px-4 w-[120px] font-bold">Agent node</th>
                           <th className="px-4 font-bold">Output preview</th>
@@ -141,7 +141,7 @@ export default function TracesContent({
                           <th className="px-6 w-[60px] font-bold text-right">Action</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-white/[0.02]">
+                      <tbody className="divide-y divide-foreground/[0.02]">
                         {run.logs.map((log) => (
                           <tr 
                             key={log.id} 
@@ -195,7 +195,7 @@ export default function TracesContent({
           })}
         </div>
       ) : (
-        <div className="flex-1 flex flex-col items-center justify-center border border-dashed border-white/10 rounded-3xl p-20 bg-white/[0.01]">
+        <div className="flex-1 flex flex-col items-center justify-center border border-dashed border-foreground/10 rounded-3xl p-20 bg-foreground/[0.01]">
           <Terminal className="w-12 h-12 text-muted/5 mb-6" />
           <h3 className="text-xs font-semibold text-muted/80">No traces yet</h3>
           <p className="text-micro text-muted/85 mt-3">

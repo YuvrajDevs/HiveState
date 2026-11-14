@@ -72,7 +72,7 @@ export default function SettingsPage() {
         </div>
         <button 
           onClick={() => setShowAddForm(true)}
-          className="bg-accent hover:bg-accent/90 text-white px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all shadow-lg"
+          className="bg-accent hover:bg-accent/90 text-on-accent px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all shadow-lg"
         >
           <Plus className="w-3.5 h-3.5" />
           Add provider
@@ -90,7 +90,7 @@ export default function SettingsPage() {
         </div>
 
         {loading && providers.length === 0 ? (
-          <div className="py-20 flex flex-col items-center justify-center gap-4 opacity-20 bg-white/[0.01] border border-dashed border-white/10 rounded-2xl">
+          <div className="py-20 flex flex-col items-center justify-center gap-4 opacity-20 bg-foreground/[0.01] border border-dashed border-foreground/10 rounded-2xl">
             <Loader2 className="w-8 h-8 animate-spin text-accent" />
             <p className="text-xs font-semibold">Scanning Network...</p>
           </div>
@@ -105,8 +105,8 @@ export default function SettingsPage() {
             ))}
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center py-20 bg-white/[0.01] border border-dashed border-white/10 rounded-3xl text-center px-6">
-            <div className="w-16 h-16 bg-white/[0.02] rounded-full flex items-center justify-center mb-6">
+          <div className="flex flex-col items-center justify-center py-20 bg-foreground/[0.01] border border-dashed border-foreground/10 rounded-3xl text-center px-6">
+            <div className="w-16 h-16 bg-foreground/[0.02] rounded-full flex items-center justify-center mb-6">
               <Box className="w-8 h-8 text-muted/85" />
             </div>
             <h3 className="text-xs font-semibold text-muted/80">No providers configured</h3>
@@ -115,7 +115,7 @@ export default function SettingsPage() {
             </p>
             <button 
               onClick={() => setShowAddForm(true)}
-              className="mt-8 px-6 py-2.5 bg-white/5 border border-white/10 rounded-xl text-xs font-semibold text-muted/85 hover:bg-white/10 transition-all"
+              className="mt-8 px-6 py-2.5 bg-foreground/5 border border-foreground/10 rounded-xl text-xs font-semibold text-muted/85 hover:bg-foreground/10 transition-all"
             >
               Add first provider
             </button>

@@ -76,7 +76,7 @@ export function ActiveTasksStream({ initialTasks, workflows }: ActiveTasksStream
 
   if (visibleTasks.length === 0) {
     return (
-      <div className="modern-card p-8 border-dashed border-white/5 bg-white/[0.01] rounded-2xl flex flex-col items-center justify-center text-center">
+      <div className="modern-card p-8 border-dashed border-foreground/5 bg-foreground/[0.01] rounded-2xl flex flex-col items-center justify-center text-center">
         <Loader2 className="w-6 h-6 text-muted/85 mb-3 animate-spin" />
         <h3 className="text-xs font-semibold text-muted/80">No active tasks</h3>
         <p className="text-micro text-muted/85 mt-1">System state: Idle</p>
@@ -95,11 +95,11 @@ export function ActiveTasksStream({ initialTasks, workflows }: ActiveTasksStream
         <div className="flex items-center gap-4">
           {/* Pagination Controls */}
           {totalPages > 1 && (
-            <div className="flex items-center gap-1 bg-white/[0.03] border border-white/5 rounded-lg p-0.5">
+            <div className="flex items-center gap-1 bg-foreground/[0.03] border border-foreground/5 rounded-lg p-0.5">
               <button 
                 onClick={() => setPage(Math.max(0, page - 1))}
                 disabled={page === 0}
-                className="p-1 hover:bg-white/5 disabled:opacity-20 transition-colors rounded-md"
+                className="p-1 hover:bg-foreground/5 disabled:opacity-20 transition-colors rounded-md"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
               </button>
@@ -109,7 +109,7 @@ export function ActiveTasksStream({ initialTasks, workflows }: ActiveTasksStream
               <button 
                 onClick={() => setPage(Math.min(totalPages - 1, page + 1))}
                 disabled={page === totalPages - 1}
-                className="p-1 hover:bg-white/5 disabled:opacity-20 transition-colors rounded-md"
+                className="p-1 hover:bg-foreground/5 disabled:opacity-20 transition-colors rounded-md"
               >
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
@@ -119,7 +119,7 @@ export function ActiveTasksStream({ initialTasks, workflows }: ActiveTasksStream
           {/* Stop All Button */}
           <button
             onClick={handleStopAll}
-            className="px-3 py-1 bg-white/5 hover:bg-white/10 border border-white/10 text-micro font-semibold text-muted/80 rounded-lg transition-all"
+            className="px-3 py-1 bg-foreground/5 hover:bg-foreground/10 border border-foreground/10 text-micro font-semibold text-muted/80 rounded-lg transition-all"
           >
             Stop all
           </button>
@@ -154,11 +154,11 @@ export function ActiveTasksStream({ initialTasks, workflows }: ActiveTasksStream
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
                 className={`modern-card p-4 transition-all group rounded-xl relative flex flex-col ${
-                  isBroken ? 'bg-white/[0.04] border-white/10 hover:bg-white/[0.04] ring-1 ring-white/10' :
+                  isBroken ? 'bg-foreground/[0.04] border-foreground/10 hover:bg-foreground/[0.04] ring-1 ring-foreground/10' :
                   isRunning ? 'bg-accent/5 border-accent/20 hover:bg-accent/10' : 
-                  isFailed ? 'bg-white/[0.04] border-white/10 hover:bg-white/[0.04]' :
-                  isPaused ? 'bg-white/[0.04] border-white/10 hover:bg-white/[0.04]' :
-                  'bg-white/[0.02] border-white/5 hover:bg-white/[0.04]'
+                  isFailed ? 'bg-foreground/[0.04] border-foreground/10 hover:bg-foreground/[0.04]' :
+                  isPaused ? 'bg-foreground/[0.04] border-foreground/10 hover:bg-foreground/[0.04]' :
+                  'bg-foreground/[0.02] border-foreground/5 hover:bg-foreground/[0.04]'
                 }`}
 
               >
@@ -204,12 +204,12 @@ export function ActiveTasksStream({ initialTasks, workflows }: ActiveTasksStream
                   <div className="mt-4">
                     <div className="flex items-center gap-2 mb-1.5">
                       <div className={`flex-1 h-1 rounded-full overflow-hidden ${
-                        isRunning ? 'bg-accent/10' : 'bg-white/5'
+                        isRunning ? 'bg-accent/10' : 'bg-foreground/5'
                       }`}>
                         <motion.div 
                           className={`h-full ${
-                            isFailed ? 'bg-white/[0.04]' :
-                            isPaused ? 'bg-white/[0.04]' :
+                            isFailed ? 'bg-foreground/[0.04]' :
+                            isPaused ? 'bg-foreground/[0.04]' :
                             'bg-accent'
                           }`}
                           initial={{ width: 0 }}
@@ -224,7 +224,7 @@ export function ActiveTasksStream({ initialTasks, workflows }: ActiveTasksStream
                   </div>
 
                   {isRunning && (
-                    <div className="pointer-events-auto mt-2 pt-2 border-t border-white/5">
+                    <div className="pointer-events-auto mt-2 pt-2 border-t border-foreground/5">
                       <StopTaskButton runId={run.id} />
                     </div>
                   )}
@@ -242,10 +242,10 @@ export function ActiveTasksStream({ initialTasks, workflows }: ActiveTasksStream
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9 }}
-            className="fixed bottom-8 right-8 z-[100] modern-card border-white/10 bg-white/[0.04] backdrop-blur-xl p-4 pr-12 rounded-2xl shadow-2xl max-w-sm"
+            className="fixed bottom-8 right-8 z-[100] modern-card border-foreground/10 bg-foreground/[0.04] backdrop-blur-xl p-4 pr-12 rounded-2xl shadow-2xl max-w-sm"
           >
             <div className="flex items-start gap-4">
-              <div className="p-2 bg-white/[0.04] rounded-lg text-danger">
+              <div className="p-2 bg-foreground/[0.04] rounded-lg text-danger">
                 <XCircle className="w-5 h-5" />
               </div>
               <div>

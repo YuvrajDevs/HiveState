@@ -28,9 +28,9 @@ export function Breadcrumbs() {
             <li key={c.href} className="flex min-w-0 items-center gap-1.5">
               {i > 0 && <ChevronRight className="h-3.5 w-3.5 shrink-0 text-subtle" />}
               {last ? (
-                <span aria-current="page" className="truncate font-medium text-white">{c.label}</span>
+                <span aria-current="page" className="truncate font-medium text-foreground">{c.label}</span>
               ) : (
-                <Link href={c.href} className="truncate text-muted hover:text-white">{c.label}</Link>
+                <Link href={c.href} className="truncate text-muted hover:text-foreground">{c.label}</Link>
               )}
             </li>
           );

@@ -49,10 +49,10 @@ function Palette({ onClose }: { onClose: () => void }) {
   const go = (c?: Cmd) => { if (c) { router.push(c.href); onClose(); } };
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-start justify-center bg-black/60 px-4 pt-[15vh]" onMouseDown={onClose}>
+    <div className="fixed inset-0 z-[60] flex items-start justify-center bg-overlay/60 px-4 pt-[15vh]" onMouseDown={onClose}>
       <div
         role="dialog" aria-modal="true" aria-label="Quick navigation"
-        className="w-full max-w-lg overflow-hidden rounded-xl border border-white/10 bg-[var(--color-surface)] shadow-2xl"
+        className="w-full max-w-lg overflow-hidden rounded-xl border border-foreground/10 bg-[var(--color-surface)] shadow-2xl"
         onMouseDown={(e) => e.stopPropagation()}
         onKeyDown={(e) => {
           if (e.key === "Escape") onClose();
@@ -61,15 +61,15 @@ function Palette({ onClose }: { onClose: () => void }) {
           if (e.key === "Enter") { e.preventDefault(); go(results[active]); }
         }}
       >
-        <div className="flex items-center gap-3 border-b border-white/10 px-4">
+        <div className="flex items-center gap-3 border-b border-foreground/10 px-4">
           <Search className="h-4 w-4 text-subtle" />
           <input
             ref={inputRef} value={q} onChange={(e) => { setQ(e.target.value); setActive(0); }}
             placeholder="Jump to a page or workflow…" aria-label="Search"
             role="combobox" aria-expanded="true" aria-controls="cmd-list"
-            className="h-12 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-subtle"
+            className="h-12 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-subtle"
           />
-          <kbd className="rounded border border-white/10 px-1.5 py-0.5 text-micro text-muted">Esc</kbd>
+          <kbd className="rounded border border-foreground/10 px-1.5 py-0.5 text-micro text-muted">Esc</kbd>
         </div>
         <ul id="cmd-list" role="listbox" className="max-h-80 overflow-y-auto p-2">
           {results.length === 0 && <li className="px-3 py-6 text-center text-sm text-subtle">No matches</li>}
@@ -77,7 +77,7 @@ function Palette({ onClose }: { onClose: () => void }) {
             <li key={c.id} role="option" aria-selected={i === active}>
               <button
                 onMouseEnter={() => setActive(i)} onClick={() => go(c)}
-                className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm ${i === active ? "bg-accent/15 text-white" : "text-foreground/80"}`}
+                className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm ${i === active ? "bg-accent/15 text-foreground" : "text-foreground/80"}`}
               >
                 <span className="truncate">{c.label}</span>
                 <span className="ml-3 flex shrink-0 items-center gap-2 text-xs text-subtle">

@@ -44,7 +44,7 @@ export default function ProviderCard({ provider, onEdit }: ProviderProps) {
 
   return (
     <div className={`group modern-card p-4 flex flex-col gap-4 border transition-all ${
-      provider.is_active ? "border-white/5 bg-white/[0.01]" : "border-white/5 opacity-40 grayscale bg-transparent"
+      provider.is_active ? "border-foreground/5 bg-foreground/[0.01]" : "border-foreground/5 opacity-40 grayscale bg-transparent"
     } ${provider.is_default ? "ring-1 ring-accent/30 border-accent/20 bg-accent/[0.02]" : ""}`}>
       
       <div className="flex items-start justify-between">
@@ -52,8 +52,8 @@ export default function ProviderCard({ provider, onEdit }: ProviderProps) {
           <div className={`p-2 rounded-lg ${
             provider.is_active 
               ? provider.name === 'gemini' ? "bg-accent/10 text-accent" :
-                provider.name === 'openai' ? "bg-white/[0.04] text-success" :
-                provider.name === 'anthropic' ? "bg-white/[0.04] text-warning" :
+                provider.name === 'openai' ? "bg-foreground/[0.04] text-success" :
+                provider.name === 'anthropic' ? "bg-foreground/[0.04] text-warning" :
                 "bg-accent/10 text-accent"
               : "bg-muted/10 text-muted"
           }`}>
@@ -81,7 +81,7 @@ export default function ProviderCard({ provider, onEdit }: ProviderProps) {
           <button 
             disabled={loading}
             onClick={() => onEdit(provider)}
-            className="p-1.5 hover:bg-white/5 rounded-md text-muted/85 hover:text-foreground transition-all"
+            className="p-1.5 hover:bg-foreground/5 rounded-md text-muted/85 hover:text-foreground transition-all"
             title="Edit configuration"
           >
             <MoreVertical className="w-3.5 h-3.5" />
@@ -89,7 +89,7 @@ export default function ProviderCard({ provider, onEdit }: ProviderProps) {
           <button 
             disabled={loading}
             onClick={handleDelete}
-            className="p-1.5 hover:bg-white/[0.04] rounded-md text-danger/40 hover:text-danger transition-all"
+            className="p-1.5 hover:bg-foreground/[0.04] rounded-md text-danger/40 hover:text-danger transition-all"
             title="Delete provider"
           >
             <Trash2 className="w-3.5 h-3.5" />
@@ -97,7 +97,7 @@ export default function ProviderCard({ provider, onEdit }: ProviderProps) {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 py-2 border-y border-white/5">
+      <div className="grid grid-cols-2 gap-4 py-2 border-y border-foreground/5">
         <div className="space-y-1">
           <div className="text-micro text-muted/80 font-semibold flex items-center gap-1.5">
             <Lock className="w-2.5 h-2.5" /> Credentials

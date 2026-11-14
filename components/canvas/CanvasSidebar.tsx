@@ -18,8 +18,8 @@ export default function CanvasSidebar({ selectedNode, onUpdate, onClose }: Canva
   };
 
   return (
-    <aside className="fixed right-0 top-0 bottom-0 w-80 glass-panel border-l border-white/10 z-20 shadow-2xl flex flex-col font-mono-data animate-in slide-in-from-right duration-300">
-      <header className="px-4 py-3 border-b border-white/5 flex items-center justify-between bg-white/[0.02]">
+    <aside className="fixed right-0 top-0 bottom-0 w-80 glass-panel border-l border-foreground/10 z-20 shadow-2xl flex flex-col font-mono-data animate-in slide-in-from-right duration-300">
+      <header className="px-4 py-3 border-b border-foreground/5 flex items-center justify-between bg-foreground/[0.02]">
         <div className="flex items-center gap-2.5 text-accent">
           <div className="p-1.5 bg-accent/10 rounded-md">
             <Settings2 className="w-4 h-4" />
@@ -45,7 +45,7 @@ export default function CanvasSidebar({ selectedNode, onUpdate, onClose }: Canva
             type="text"
             value={selectedNode.data.label || ""}
             onChange={(e) => handleChange("label", e.target.value)}
-            className="w-full bg-white/[0.03] border border-white/10 p-2.5 rounded-lg text-xs focus:ring-1 focus:ring-accent/50 focus:border-accent/50 focus:outline-none transition-all placeholder:text-muted/80"
+            className="w-full bg-foreground/[0.03] border border-foreground/10 p-2.5 rounded-lg text-xs focus:ring-1 focus:ring-accent/50 focus:border-accent/50 focus:outline-none transition-all placeholder:text-muted/80"
             placeholder="e.g. Data_Analyst"
           />
         </div>
@@ -62,7 +62,7 @@ export default function CanvasSidebar({ selectedNode, onUpdate, onClose }: Canva
                 <select
                   value={selectedNode.data.model || "gemini-2.5-flash-lite"}
                   onChange={(e) => handleChange("model", e.target.value)}
-                  className="w-full bg-white/[0.03] border border-white/10 p-2.5 rounded-lg text-xs focus:ring-1 focus:ring-accent/50 focus:border-accent/50 focus:outline-none transition-all appearance-none cursor-pointer text-foreground/80 font-bold"
+                  className="w-full bg-foreground/[0.03] border border-foreground/10 p-2.5 rounded-lg text-xs focus:ring-1 focus:ring-accent/50 focus:border-accent/50 focus:outline-none transition-all appearance-none cursor-pointer text-foreground/80 font-bold"
                 >
                   <option value="gemini-2.5-flash">GEMINI-2.5-FLASH</option>
                   <option value="gemini-2.5-flash-lite">GEMINI-2.5-FLASH-LITE</option>
@@ -83,13 +83,13 @@ export default function CanvasSidebar({ selectedNode, onUpdate, onClose }: Canva
                 value={selectedNode.data.systemPrompt || ""}
                 onChange={(e) => handleChange("systemPrompt", e.target.value)}
                 rows={10}
-                className="w-full bg-white/[0.03] border border-white/10 p-4 rounded-lg text-xs leading-relaxed focus:ring-1 focus:ring-accent/50 focus:border-accent/50 focus:outline-none transition-all resize-none font-mono text-foreground/70 placeholder:text-muted/80"
+                className="w-full bg-foreground/[0.03] border border-foreground/10 p-4 rounded-lg text-xs leading-relaxed focus:ring-1 focus:ring-accent/50 focus:border-accent/50 focus:outline-none transition-all resize-none font-mono text-foreground/70 placeholder:text-muted/80"
                 placeholder="DEFINE SYSTEM PROTOCOL..."
               />
             </div>
 
             {/* HITL Toggle for Agents */}
-            <div className="pt-4 border-t border-white/5">
+            <div className="pt-4 border-t border-foreground/5">
               <label className="flex items-center justify-between cursor-pointer group">
                 <div className="space-y-1">
                   <span className="text-xs font-semibold text-foreground/80 group-hover:text-accent transition-colors">Manual review</span>
@@ -99,7 +99,7 @@ export default function CanvasSidebar({ selectedNode, onUpdate, onClose }: Canva
                   type="checkbox" 
                   checked={!!selectedNode.data.is_hitl}
                   onChange={(e) => handleChange("is_hitl", e.target.checked.toString())}
-                  className="w-4 h-4 rounded border-white/10 bg-white/5 text-accent focus:ring-accent/50 focus:ring-offset-0"
+                  className="w-4 h-4 rounded border-foreground/10 bg-foreground/5 text-accent focus:ring-accent/50 focus:ring-offset-0"
                 />
               </label>
             </div>
@@ -116,7 +116,7 @@ export default function CanvasSidebar({ selectedNode, onUpdate, onClose }: Canva
                 value={selectedNode.data.instructions || ""}
                 onChange={(e) => handleChange("instructions", e.target.value)}
                 rows={5}
-                className="w-full bg-white/[0.03] border border-white/10 p-4 rounded-lg text-xs leading-relaxed focus:ring-1 focus:ring-accent/50 focus:border-accent/50 focus:outline-none transition-all resize-none font-mono text-foreground/70 placeholder:text-muted/80"
+                className="w-full bg-foreground/[0.03] border border-foreground/10 p-4 rounded-lg text-xs leading-relaxed focus:ring-1 focus:ring-accent/50 focus:border-accent/50 focus:outline-none transition-all resize-none font-mono text-foreground/70 placeholder:text-muted/80"
                 placeholder="Instructions for the human reviewer..."
               />
             </div>

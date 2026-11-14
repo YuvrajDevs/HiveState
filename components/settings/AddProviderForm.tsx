@@ -76,10 +76,10 @@ export default function AddProviderForm({ editingProvider, onClose, onSuccess }:
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="w-full max-w-lg bg-surface border border-white/5 rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-overlay/60 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="w-full max-w-lg bg-surface border border-foreground/5 rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
         
-        <div className="p-6 border-b border-white/5 flex items-center justify-between bg-white/[0.02]">
+        <div className="p-6 border-b border-foreground/5 flex items-center justify-between bg-foreground/[0.02]">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-accent/10 rounded-lg">
               <Plus className="w-4 h-4 text-accent" />
@@ -95,7 +95,7 @@ export default function AddProviderForm({ editingProvider, onClose, onSuccess }:
           </div>
           <button 
             onClick={onClose}
-            className="p-2 hover:bg-white/5 rounded-full text-muted/80 hover:text-foreground transition-all"
+            className="p-2 hover:bg-foreground/5 rounded-full text-muted/80 hover:text-foreground transition-all"
           >
             <X className="w-4 h-4" />
           </button>
@@ -109,7 +109,7 @@ export default function AddProviderForm({ editingProvider, onClose, onSuccess }:
                 required
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-xs font-semibold outline-none focus:ring-1 focus:ring-accent/50 transition-all cursor-pointer"
+                className="w-full bg-surface-2 border border-foreground/10 rounded-xl px-4 py-3 text-xs font-semibold outline-none focus:ring-1 focus:ring-accent/50 transition-all cursor-pointer"
               >
                 <option value="gemini">Google Gemini</option>
                 <option value="openai">OpenAI (O-Series)</option>
@@ -125,7 +125,7 @@ export default function AddProviderForm({ editingProvider, onClose, onSuccess }:
                 placeholder="e.g. Primary Production"
                 value={formData.label}
                 onChange={(e) => setFormData({ ...formData, label: e.target.value })}
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-xs outline-none focus:ring-1 focus:ring-accent/50 transition-all placeholder:text-muted/85 font-semibold"
+                className="w-full bg-surface-2 border border-foreground/10 rounded-xl px-4 py-3 text-xs outline-none focus:ring-1 focus:ring-accent/50 transition-all placeholder:text-muted/85 font-semibold"
               />
             </div>
           </div>
@@ -143,7 +143,7 @@ export default function AddProviderForm({ editingProvider, onClose, onSuccess }:
               placeholder={editingProvider ? "••••••••••••••••••••" : "AIzaSy... or sk-..."}
               value={formData.api_key}
               onChange={(e) => setFormData({ ...formData, api_key: e.target.value })}
-              className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-xs font-mono-data outline-none focus:ring-1 focus:ring-accent/50 transition-all placeholder:text-muted/85"
+              className="w-full bg-surface-2 border border-foreground/10 rounded-xl px-4 py-3 text-xs font-mono-data outline-none focus:ring-1 focus:ring-accent/50 transition-all placeholder:text-muted/85"
             />
           </div>
 
@@ -155,7 +155,7 @@ export default function AddProviderForm({ editingProvider, onClose, onSuccess }:
                 placeholder="https://api.openai.com/v1"
                 value={formData.base_url}
                 onChange={(e) => setFormData({ ...formData, base_url: e.target.value })}
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-xs font-mono-data outline-none focus:ring-1 focus:ring-accent/50 transition-all placeholder:text-muted/85"
+                className="w-full bg-surface-2 border border-foreground/10 rounded-xl px-4 py-3 text-xs font-mono-data outline-none focus:ring-1 focus:ring-accent/50 transition-all placeholder:text-muted/85"
               />
             </div>
           )}
@@ -168,7 +168,7 @@ export default function AddProviderForm({ editingProvider, onClose, onSuccess }:
                 placeholder="Unlimited"
                 value={formData.rate_limit}
                 onChange={(e) => setFormData({ ...formData, rate_limit: e.target.value })}
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-xs font-mono-data outline-none focus:ring-1 focus:ring-accent/50 transition-all placeholder:text-muted/85"
+                className="w-full bg-surface-2 border border-foreground/10 rounded-xl px-4 py-3 text-xs font-mono-data outline-none focus:ring-1 focus:ring-accent/50 transition-all placeholder:text-muted/85"
               />
             </div>
             
@@ -178,14 +178,14 @@ export default function AddProviderForm({ editingProvider, onClose, onSuccess }:
                 type="checkbox"
                 checked={formData.is_default}
                 onChange={(e) => setFormData({ ...formData, is_default: e.target.checked })}
-                className="w-4 h-4 rounded border-white/10 bg-black/40 text-accent focus:ring-accent/50 transition-all"
+                className="w-4 h-4 rounded border-foreground/10 bg-surface-2 text-accent focus:ring-accent/50 transition-all"
               />
               <label htmlFor="is_default" className="text-micro font-semibold text-muted/85 cursor-pointer">Set as Primary</label>
             </div>
           </div>
 
           {error && (
-            <div className="flex items-start gap-3 p-4 bg-white/[0.04] border border-white/10 rounded-xl text-danger text-xs font-semibold">
+            <div className="flex items-start gap-3 p-4 bg-foreground/[0.04] border border-foreground/10 rounded-xl text-danger text-xs font-semibold">
               <ShieldAlert className="w-4 h-4 shrink-0" />
               {error}
             </div>
@@ -195,14 +195,14 @@ export default function AddProviderForm({ editingProvider, onClose, onSuccess }:
             <button 
               type="button"
               onClick={onClose}
-              className="flex-1 py-3 border border-white/5 rounded-xl text-xs font-semibold hover:bg-white/5 transition-all"
+              className="flex-1 py-3 border border-foreground/5 rounded-xl text-xs font-semibold hover:bg-foreground/5 transition-all"
             >
               Cancel
             </button>
             <button 
               type="submit"
               disabled={loading}
-              className="flex-[2] py-3 bg-accent hover:bg-accent/90 text-white font-bold rounded-xl text-xs transition-all flex items-center justify-center gap-2 shadow-lg disabled:opacity-50"
+              className="flex-[2] py-3 bg-accent hover:bg-accent/90 text-on-accent font-bold rounded-xl text-xs transition-all flex items-center justify-center gap-2 shadow-lg disabled:opacity-50"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               {editingProvider ? "Update provider" : "Add provider"}

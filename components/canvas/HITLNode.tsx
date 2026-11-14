@@ -16,24 +16,24 @@ export default function HITLNode({ data, selected }: NodeProps<Node<CanvasNodeDa
       isSuccess ? "border-success/50 shadow-[0_0_20px_rgba(34,197,94,0.1)]" :
       isFailed ? "border-danger/50 shadow-[0_0_20px_rgba(239,68,68,0.1)]" :
       selected ? "ring-2 ring-warning/50 border-warning/50 shadow-[0_0_20px_rgba(234,179,8,0.15)]" : 
-      "border-white/5 shadow-xl"
+      "border-foreground/5 shadow-xl"
     }`}>
       {/* Input Handle */}
       <Handle type="target" position={Position.Top} className="!w-2 !h-2 !bg-warning !border-none" />
 
       {/* Node Header */}
       <div className={`px-3 py-2 flex items-center justify-between border-b transition-colors duration-500 ${
-        isSuccess ? "bg-white/[0.04] border-white/10" :
-        isFailed ? "bg-white/[0.04] border-white/10" :
-        isPaused ? "bg-white/[0.04] border-white/10" :
-        "bg-white/[0.03] border-white/5"
+        isSuccess ? "bg-foreground/[0.04] border-foreground/10" :
+        isFailed ? "bg-foreground/[0.04] border-foreground/10" :
+        isPaused ? "bg-foreground/[0.04] border-foreground/10" :
+        "bg-foreground/[0.03] border-foreground/5"
       }`}>
         <div className="flex items-center gap-2">
           <div className={`p-1 rounded-md transition-colors ${
-            isSuccess ? "bg-white/[0.04]" :
-            isFailed ? "bg-white/[0.04]" :
-            isPaused ? "bg-white/[0.04]" :
-            "bg-white/[0.04]"
+            isSuccess ? "bg-foreground/[0.04]" :
+            isFailed ? "bg-foreground/[0.04]" :
+            isPaused ? "bg-foreground/[0.04]" :
+            "bg-foreground/[0.04]"
           }`}>
             <UserCheck className={`w-3 h-3 ${isSuccess ? "text-success" : isFailed ? "text-danger" : "text-warning"}`} />
           </div>
@@ -43,11 +43,11 @@ export default function HITLNode({ data, selected }: NodeProps<Node<CanvasNodeDa
         </div>
         
         <div className={`flex items-center gap-1.5 px-1.5 py-0.5 rounded-full border text-micro font-semibold transition-all ${
-          isSuccess ? "bg-white/[0.04] text-success border-white/10" :
-          isFailed ? "bg-white/[0.04] text-danger border-white/10" :
-          isPaused ? "bg-white/[0.04] text-warning border-white/10" :
+          isSuccess ? "bg-foreground/[0.04] text-success border-foreground/10" :
+          isFailed ? "bg-foreground/[0.04] text-danger border-foreground/10" :
+          isPaused ? "bg-foreground/[0.04] text-warning border-foreground/10" :
           isRunning ? "bg-accent/20 text-accent border-accent/30" :
-          "bg-white/5 text-muted/80 border-white/5"
+          "bg-foreground/5 text-muted/80 border-foreground/5"
         }`}>
           {isSuccess && <CheckCircle2 className="w-2 h-2" />}
           {isFailed && <XCircle className="w-2 h-2" />}
@@ -68,7 +68,7 @@ export default function HITLNode({ data, selected }: NodeProps<Node<CanvasNodeDa
 
         {(isPaused || isSuccess || isFailed) && (
           <button 
-            className="w-full py-1.5 rounded-md bg-white/[0.04] text-warning text-micro font-semibold hover:bg-white/[0.04] transition-all border border-white/10 flex items-center justify-center gap-2"
+            className="w-full py-1.5 rounded-md bg-foreground/[0.04] text-warning text-micro font-semibold hover:bg-foreground/[0.04] transition-all border border-foreground/10 flex items-center justify-center gap-2"
             onClick={(e) => {
               e.stopPropagation();
               if (data.runId) {

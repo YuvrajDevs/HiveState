@@ -115,20 +115,20 @@ export default async function DashboardPage() {
 
       {/* Needs attention */}
       {attentionRuns.length > 0 && (
-        <section aria-labelledby="attention-title" className="rounded-2xl border border-white/10 bg-surface p-5">
+        <section aria-labelledby="attention-title" className="rounded-2xl border border-foreground/10 bg-surface p-5">
           <h2 id="attention-title" className="mb-3 flex items-center gap-2 text-sm font-semibold text-foreground">
             <span className="h-2 w-2 rounded-full bg-warning" aria-hidden /> {attentionRuns.length} run{attentionRuns.length === 1 ? "" : "s"} waiting for you
           </h2>
-          <ul className="divide-y divide-white/5">
+          <ul className="divide-y divide-foreground/5">
             {attentionRuns.map(r => (
               <li key={r.id} className="flex items-center justify-between gap-4 py-2.5">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-white">{workflowNames[r.workflow_id] || "Workflow"}</p>
+                  <p className="truncate text-sm font-medium text-foreground">{workflowNames[r.workflow_id] || "Workflow"}</p>
                   <p className="text-xs text-muted">
                     {r.status === 'paused_hitl' ? "Needs your review before it continues" : "Paused after an error. Retry or edit the input"} · started {formatDistanceToNow(new Date(r.started_at))} ago
                   </p>
                 </div>
-                <Link href={`/tasks/${r.id}`} className="flex shrink-0 items-center gap-1.5 rounded-md bg-white/10 px-3 py-1.5 text-xs font-semibold text-foreground hover:brightness-110">
+                <Link href={`/tasks/${r.id}`} className="flex shrink-0 items-center gap-1.5 rounded-md bg-foreground/10 px-3 py-1.5 text-xs font-semibold text-foreground hover:brightness-110">
                   <UserCheck className="h-3.5 w-3.5" /> {r.status === 'paused_hitl' ? "Review" : "Open"}
                 </Link>
               </li>
@@ -153,7 +153,7 @@ export default async function DashboardPage() {
         
         {/* Workflow List */}
         <div className="lg:col-span-3 space-y-4">
-          <div className="flex items-center justify-between border-b border-white/5 pb-2 px-1">
+          <div className="flex items-center justify-between border-b border-foreground/5 pb-2 px-1">
             <h2 className="text-xs font-semibold text-muted/85 flex items-center gap-2">
 
               Most used workflows
@@ -171,7 +171,7 @@ export default async function DashboardPage() {
               sortedWorkflows.map((workflow: Workflow) => (
                 <div 
                   key={workflow.id} 
-                  className="group modern-card p-5 hover:border-accent/40 hover:bg-white/[0.02] relative overflow-hidden rounded-xl shadow-sm flex flex-col justify-between"
+                  className="group modern-card p-5 hover:border-accent/40 hover:bg-foreground/[0.02] relative overflow-hidden rounded-xl shadow-sm flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-start justify-between mb-6">
@@ -204,10 +204,10 @@ export default async function DashboardPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 pt-4 border-t border-white/5 relative z-10">
+                  <div className="flex items-center gap-2 pt-4 border-t border-foreground/5 relative z-10">
                     <Link 
                       href={`/workflows/${workflow.id}`}
-                      className="flex-1 text-center py-2 rounded-md bg-white/5 hover:bg-white/10 text-micro font-semibold transition-all border border-white/5 text-muted hover:text-foreground"
+                      className="flex-1 text-center py-2 rounded-md bg-foreground/5 hover:bg-foreground/10 text-micro font-semibold transition-all border border-foreground/5 text-muted hover:text-foreground"
                     >
                       Edit canvas
                     </Link>
@@ -223,7 +223,7 @@ export default async function DashboardPage() {
                 </div>
               ))
             ) : (
-              <div className="col-span-full border border-dashed border-white/5 rounded-2xl p-12 flex flex-col items-center justify-center text-center bg-white/[0.01]">
+              <div className="col-span-full border border-dashed border-foreground/5 rounded-2xl p-12 flex flex-col items-center justify-center text-center bg-foreground/[0.01]">
                 <Command className="w-8 h-8 text-muted/85 mb-4" />
                 <h3 className="text-xs font-semibold text-muted/80">No workflows yet</h3>
                 <p className="text-micro text-muted/85 items-center justify-center max-w-[200px] mt-2">
@@ -231,7 +231,7 @@ export default async function DashboardPage() {
                 </p>
                 <Link 
                   href="/workflows" 
-                  className="mt-6 px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-micro font-semibold text-muted/80 hover:bg-white/10 transition-all no-underline"
+                  className="mt-6 px-4 py-2 bg-foreground/5 border border-foreground/10 rounded-lg text-micro font-semibold text-muted/80 hover:bg-foreground/10 transition-all no-underline"
                 >
                   Browse templates
                 </Link>
@@ -244,8 +244,8 @@ export default async function DashboardPage() {
         <aside className="space-y-4">
           <BudgetCard />
           
-          <div className="modern-card p-5 space-y-5 rounded-xl border-white/5 bg-white/[0.01]">
-            <h3 className="text-micro font-semibold text-muted/80 border-b border-white/5 pb-2">At a glance</h3>
+          <div className="modern-card p-5 space-y-5 rounded-xl border-foreground/5 bg-foreground/[0.01]">
+            <h3 className="text-micro font-semibold text-muted/80 border-b border-foreground/5 pb-2">At a glance</h3>
             
             <div className="space-y-4">
               <div className="flex justify-between items-center group">

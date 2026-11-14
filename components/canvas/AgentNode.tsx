@@ -19,24 +19,24 @@ export default function AgentNode({ data, selected }: NodeProps<Node<CanvasNodeD
       isSuccess ? "border-success/50 shadow-[0_0_20px_rgba(34,197,94,0.1)]" :
       isFailed ? "border-danger/50 shadow-[0_0_20px_rgba(239,68,68,0.1)]" :
       selected ? "ring-2 ring-accent/50 border-accent/50" : 
-      "border-white/5 shadow-xl"
+      "border-foreground/5 shadow-xl"
     }`}>
       {/* Input Handle */}
       <Handle type="target" position={Position.Top} className="!w-2 !h-2 !bg-accent !border-none" />
 
       {/* Node Header */}
       <div className={`px-3 py-2 flex items-center justify-between border-b transition-colors duration-500 ${
-        isCircuitBreaker ? "bg-white/[0.04] border-white/10" :
-        isSuccess ? "bg-white/[0.04] border-white/10" :
-        isFailed ? "bg-white/[0.04] border-white/10" :
+        isCircuitBreaker ? "bg-foreground/[0.04] border-foreground/10" :
+        isSuccess ? "bg-foreground/[0.04] border-foreground/10" :
+        isFailed ? "bg-foreground/[0.04] border-foreground/10" :
         isRunning ? "bg-accent/5 border-accent/10" :
-        "bg-white/[0.03] border-white/5"
+        "bg-foreground/[0.03] border-foreground/5"
       }`}>
         <div className="flex items-center gap-2">
           <div className={`p-1 rounded-md transition-colors ${
-            isCircuitBreaker ? "bg-danger text-white animate-bounce-subtle" :
-            isSuccess ? "bg-white/[0.04]" :
-            isFailed ? "bg-white/[0.04]" :
+            isCircuitBreaker ? "bg-danger text-foreground animate-bounce-subtle" :
+            isSuccess ? "bg-foreground/[0.04]" :
+            isFailed ? "bg-foreground/[0.04]" :
             isRunning ? "bg-accent/20" :
             "bg-accent/10"
           }`}>
@@ -48,12 +48,12 @@ export default function AgentNode({ data, selected }: NodeProps<Node<CanvasNodeD
         </div>
         
         <div className={`flex items-center gap-1.5 px-1.5 py-0.5 rounded-full border text-micro font-semibold transition-all ${
-          isCircuitBreaker ? "bg-danger text-white border-danger" :
-          isSuccess ? "bg-white/[0.04] text-success border-white/10" :
-          isFailed ? "bg-white/[0.04] text-danger border-white/10" :
+          isCircuitBreaker ? "bg-danger text-foreground border-danger" :
+          isSuccess ? "bg-foreground/[0.04] text-success border-foreground/10" :
+          isFailed ? "bg-foreground/[0.04] text-danger border-foreground/10" :
           isRunning ? "bg-accent/20 text-accent border-accent/30" :
-          isPaused ? "bg-white/[0.04] text-warning border-white/10" :
-          "bg-white/5 text-muted/80 border-white/5"
+          isPaused ? "bg-foreground/[0.04] text-warning border-foreground/10" :
+          "bg-foreground/5 text-muted/80 border-foreground/5"
         }`}>
           {isCircuitBreaker && <AlertTriangle className="w-2 h-2" />}
           {isSuccess && <CheckCircle2 className="w-2 h-2" />}
@@ -65,7 +65,7 @@ export default function AgentNode({ data, selected }: NodeProps<Node<CanvasNodeD
       {/* Node Body */}
       <div className="p-4 space-y-3 bg-canvas/50 relative">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 opacity-50 px-2 py-1 bg-white/5 rounded-md w-fit">
+          <div className="flex items-center gap-2 opacity-50 px-2 py-1 bg-foreground/5 rounded-md w-fit">
             <Terminal className="w-2.5 h-2.5" />
             <span className="text-micro text-foreground">
               {data.model || "gemini-2.5-flash"}
@@ -97,7 +97,7 @@ export default function AgentNode({ data, selected }: NodeProps<Node<CanvasNodeD
                   e.stopPropagation();
                   data.onInspect?.('output');
                 }}
-                className="p-1 hover:bg-white/[0.04] rounded text-muted hover:text-success transition-colors"
+                className="p-1 hover:bg-foreground/[0.04] rounded text-muted hover:text-success transition-colors"
                 title="View output"
               >
                 <Eye className="w-3 h-3" />
@@ -111,7 +111,7 @@ export default function AgentNode({ data, selected }: NodeProps<Node<CanvasNodeD
         </p>
 
         {isFailed && (
-          <div className="pt-2 border-t border-white/10 space-y-2">
+          <div className="pt-2 border-t border-foreground/10 space-y-2">
             <button 
               className="w-full py-1.5 rounded-md bg-accent/20 text-accent text-micro font-semibold hover:bg-accent/30 transition-all border border-accent/30 flex items-center justify-center gap-2 group/retry"
               onClick={(e) => {
@@ -123,7 +123,7 @@ export default function AgentNode({ data, selected }: NodeProps<Node<CanvasNodeD
               Retry step
             </button>
             <button 
-              className="w-full py-1.5 rounded-md bg-white/[0.04] text-danger text-micro font-semibold hover:bg-white/[0.04] transition-all border border-white/10"
+              className="w-full py-1.5 rounded-md bg-foreground/[0.04] text-danger text-micro font-semibold hover:bg-foreground/[0.04] transition-all border border-foreground/10"
               onClick={(e) => {
                 e.stopPropagation();
                 window.location.href = `/tasks/${data.runId}`;
@@ -135,11 +135,11 @@ export default function AgentNode({ data, selected }: NodeProps<Node<CanvasNodeD
         )}
 
         {isPaused && (
-           <div className="pt-2 border-t border-white/10 space-y-2">
+           <div className="pt-2 border-t border-foreground/10 space-y-2">
               <div className="text-micro font-semibold text-warning/60 text-center mb-2">Waiting for you</div>
               <div className="flex gap-2">
                 <button 
-                  className="flex-1 py-1.5 rounded-md bg-white/[0.04] text-success text-micro font-semibold hover:bg-white/[0.04] transition-all border border-white/10"
+                  className="flex-1 py-1.5 rounded-md bg-foreground/[0.04] text-success text-micro font-semibold hover:bg-foreground/[0.04] transition-all border border-foreground/10"
                   onClick={(e) => {
                     e.stopPropagation();
                     window.location.href = `/tasks/${data.runId}`;
@@ -148,7 +148,7 @@ export default function AgentNode({ data, selected }: NodeProps<Node<CanvasNodeD
                   Approve
                 </button>
                 <button 
-                  className="flex-1 py-1.5 rounded-md bg-white/[0.04] text-danger text-micro font-semibold hover:bg-white/[0.04] transition-all border border-white/10"
+                  className="flex-1 py-1.5 rounded-md bg-foreground/[0.04] text-danger text-micro font-semibold hover:bg-foreground/[0.04] transition-all border border-foreground/10"
                   onClick={(e) => {
                     e.stopPropagation();
                     window.location.href = `/tasks/${data.runId}`;
